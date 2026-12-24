@@ -12,13 +12,17 @@ if (tagline.length < 1 || tagline.length > 139) {
   );
 }
 
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+
 const outputPath = "/output/entry.txt";
 const fallbackPath = "./entry.txt";
 
 try {
-  await Bun.write(outputPath, tagline + "\n");
+  mkdirSync(dirname(outputPath), { recursive: true });
+  writeFileSync(outputPath, tagline + "\n");
 } catch {
-  await Bun.write(fallbackPath, tagline + "\n");
+  writeFileSync(fallbackPath, tagline + "\n");
 }
 
 console.log(tagline);
